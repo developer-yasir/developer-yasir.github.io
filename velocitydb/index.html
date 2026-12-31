@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VelocityDB — Rust io_uring Redis-Compatible In-Memory Database &amp; Benchmarks</title>
+  <meta name="description" content="VelocityDB is an open-source (AGPL-3.0) thread-per-core Redis-compatible in-memory database written in Rust using Linux io_uring (Glommio) with an embedded Next.js Studio UI. Compare live benchmarks vs Redis 7.0.15.">
+  <link rel="canonical" href="https://developer-yasir.github.io/velocitydb/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VelocityDB — Thread-per-Core Rust Redis-Compatible Database">
+  <meta property="og:description" content="Verified head-to-head benchmarks against Redis 7.0.15, 2-second Docker Compose / pre-built Linux binary setup, and RESP2/RESP3 support.">
+  <meta property="og:url" content="https://developer-yasir.github.io/velocitydb/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "VelocityDB",
+        "applicationCategory": "Database",
+        "operatingSystem": "Linux 5.8+",
+        "programmingLanguage": "Rust",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "url": "https://developer-yasir.github.io/velocitydb/",
+        "codeRepository": "https://github.com/developer-yasir/velocitydb",
+        "downloadUrl": "https://github.com/developer-yasir/velocitydb/releases/download/latest/velocitydb-linux-x86_64.tar.gz",
+        "author": {
+          "@type": "Person",
+          "name": "Yasir Saleem",
+          "email": "mailto:engyasirkhan383@gmail.com"
+        },
+        "description": "Thread-per-core Redis-compatible in-memory database in Rust using Linux io_uring (Glommio), mimalloc, AOF persistence, and embedded Next.js Studio UI."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is VelocityDB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VelocityDB is an open-source (AGPL-3.0) Redis-compatible RESP2/RESP3 in-memory key-value database written in Rust using Linux io_uring (glommio), shared-nothing per-core shards, and mimalloc."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does VelocityDB compare to Redis 7.0.15 in benchmarks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a 4-vCPU Linux 6.18.65 VM using redis-benchmark 7.0.15, VelocityDB delivered lower median (P50) latency on pipelined workloads (0.831 ms vs 1.311 ms on P=16 SET; 5.935 ms vs 8.023 ms on P=50 GET), while Redis 7.0.15 leads on single-command (P=1) throughput and P99 tail latency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I run VelocityDB in seconds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run docker compose up -d using the official docker-compose.yml (pulls pre-built GHCR images for Engine and Studio UI) or download velocitydb-linux-x86_64.tar.gz from GitHub Releases."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>developer-yasir</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Overview</a>
+        <a href="/velocitydb/" aria-current="page">VelocityDB</a>
+        <a href="/velocity-mq/">Velocity-MQ</a>
+        <a href="https://github.com/developer-yasir/velocitydb" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">AGPL-3.0 · Rust · Linux io_uring (Glommio) · RESP2 / RESP3</p>
+        <h1>VelocityDB</h1>
+        <p class="lead">Thread-per-core Redis-compatible in-memory database written in Rust. Each online CPU core runs an isolated <code>glommio</code> shard over <code>SO_REUSEPORT</code> with <code>mimalloc</code>, alongside an Axum telemetry API and Next.js Studio UI.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/developer-yasir/velocitydb" target="_blank" rel="noopener">View Source on GitHub</a>
+          <a class="btn" href="https://github.com/developer-yasir/velocitydb/releases/tag/latest" target="_blank" rel="noopener">Download Binary (1.25 MB)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Run in Seconds (Pre-built Docker &amp; Linux Binary)</h2>
+        <h3>1. Docker Compose (Engine :6379 + Studio API :8080 + Next.js UI :3000)</h3>
+        <div class="code-block"><pre>curl -O https://raw.githubusercontent.com/developer-yasir/velocitydb/main/docker-compose.yml
+docker compose up -d</pre></div>
+
+        <h3>2. Pre-built Linux x86_64 Binary (No Docker, No Rust Compile)</h3>
+        <div class="code-block"><pre>curl -fsSL https://github.com/developer-yasir/velocitydb/releases/download/latest/velocitydb-linux-x86_64.tar.gz | tar -xz
+./velocitydb 0.0.0.0:6379</pre></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Head-to-Head Benchmarks vs Redis 7.0.15</h2>
+        <p>Measured directly on a 4-vCPU Linux 6.18.65 VM (Intel Xeon @ 2.00 GHz, 15 GiB RAM) using <code>redis-benchmark 7.0.15</code> on <code>127.0.0.1</code> (<code>--save "" --appendonly no</code>). Reproduce locally with <code>./scripts/bench_compare.sh</code>.</p>
+
+        <div class="bar-panel" id="vdb-bench-visual">
+          <div class="tab-row">
+            <button type="button" class="tab-btn active" data-bench="p16-get">GET P=16 (P50)</button>
+            <button type="button" class="tab-btn" data-bench="p16-set">SET P=16 (P50)</button>
+            <button type="button" class="tab-btn" data-bench="p50-get">GET P=50 (Avg)</button>
+            <button type="button" class="tab-btn" data-bench="p1-set">SET P=1 (RPS)</button>
+          </div>
+          <strong id="bench-chart-title">Benchmark comparison</strong>
+          <div class="bar-row">
+            <div class="bar-label"><span id="bench-vdb-text">VelocityDB</span></div>
+            <div class="bar-track"><div id="bench-vdb-bar" class="bar-fill bar-vdb" style="width: 60%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span id="bench-redis-text">Redis 7.0.15</span></div>
+            <div class="bar-track"><div id="bench-redis-bar" class="bar-fill bar-redis" style="width: 80%"></div></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workload (<code>redis-benchmark</code>)</th>
+                <th>Engine</th>
+                <th class="num">Throughput (RPS)</th>
+                <th class="num">Avg Latency</th>
+                <th class="num">P50 Latency</th>
+                <th class="num">P99 Latency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>SET -c 50 -n 100000 -P 1</code></td><td>Redis 7.0.15</td><td class="num win">37,313</td><td class="num win">0.859 ms</td><td class="num win">0.671 ms</td><td class="num win">5.751 ms</td></tr>
+              <tr><td><code>SET -c 50 -n 100000 -P 1</code></td><td>VelocityDB</td><td class="num">25,145</td><td class="num">1.369 ms</td><td class="num">0.879 ms</td><td class="num">6.599 ms</td></tr>
+              <tr><td><code>GET -c 50 -n 100000 -P 1</code></td><td>Redis 7.0.15</td><td class="num win">44,823</td><td class="num win">0.694 ms</td><td class="num win">0.663 ms</td><td class="num win">1.591 ms</td></tr>
+              <tr><td><code>GET -c 50 -n 100000 -P 1</code></td><td>VelocityDB</td><td class="num">21,997</td><td class="num">1.606 ms</td><td class="num">0.815 ms</td><td class="num">9.047 ms</td></tr>
+              <tr><td><code>SET -c 50 -n 500000 -P 16</code></td><td>Redis 7.0.15</td><td class="num win">433,276</td><td class="num win">1.515 ms</td><td class="num">1.311 ms</td><td class="num win">4.695 ms</td></tr>
+              <tr><td><code>SET -c 50 -n 500000 -P 16</code></td><td>VelocityDB</td><td class="num">294,985</td><td class="num">2.210 ms</td><td class="num win">0.831 ms</td><td class="num">13.431 ms</td></tr>
+              <tr><td><code>GET -c 50 -n 500000 -P 16</code></td><td>Redis 7.0.15</td><td class="num win">393,701</td><td class="num win">1.535 ms</td><td class="num">1.247 ms</td><td class="num">9.127 ms</td></tr>
+              <tr><td><code>GET -c 50 -n 500000 -P 16</code></td><td>VelocityDB</td><td class="num">279,486</td><td class="num">2.079 ms</td><td class="num win">0.991 ms</td><td class="num win">8.927 ms</td></tr>
+              <tr><td><code>SET -c 150 -n 1000000 -P 50</code></td><td>Redis 7.0.15</td><td class="num win">642,261</td><td class="num win">9.912 ms</td><td class="num">9.735 ms</td><td class="num win">19.599 ms</td></tr>
+              <tr><td><code>SET -c 150 -n 1000000 -P 50</code></td><td>VelocityDB</td><td class="num">492,368</td><td class="num">10.864 ms</td><td class="num win">8.239 ms</td><td class="num">62.943 ms</td></tr>
+              <tr><td><code>GET -c 150 -n 1000000 -P 50</code></td><td>Redis 7.0.15</td><td class="num win">768,049</td><td class="num">8.308 ms</td><td class="num">8.023 ms</td><td class="num win">16.623 ms</td></tr>
+              <tr><td><code>GET -c 150 -n 1000000 -P 50</code></td><td>VelocityDB</td><td class="num">664,011</td><td class="num win">7.735 ms</td><td class="num win">5.935 ms</td><td class="num">57.855 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is VelocityDB?</summary>
+            <p>VelocityDB is an open-source (AGPL-3.0) Redis-compatible (RESP2/RESP3) in-memory key-value database written in Rust using Linux <code>io_uring</code> (<code>glommio</code>), shared-nothing per-core shards, and <code>mimalloc</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What Linux kernel and permissions are needed?</summary>
+            <p>Linux kernel <code>5.8+</code> with <code>io_uring</code> enabled. When running via Docker, pass <code>--privileged</code> or configure <code>seccomp:unconfined</code> and unlimited <code>memlock</code> (already set in <code>docker-compose.yml</code>).</p>
+          </details>
+          <details class="faq-item">
+            <summary>What data structures and Redis commands are implemented?</summary>
+            <p>Strings, Hashes, Lists, Sorted Sets (ZSET), Bitmaps, Streams, hash-tagged Transactions (<code>MULTI</code>/<code>EXEC</code>/<code>DISCARD</code>), Pub/Sub, AOF persistence, <code>PSYNC</code> replication, ACL auth, TLS, and Cluster slot routing.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>VelocityDB · Author: Yasir Saleem (<a href="mailto:engyasirkhan383@gmail.com">engyasirkhan383@gmail.com</a>)</span>
+      <span><a href="/">All Projects</a> · <a href="/velocity-mq/">Velocity-MQ</a></span>
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

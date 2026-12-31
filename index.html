@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VelocityDB &amp; Velocity-MQ — Rust io_uring Systems Software by Yasir Saleem</title>
+  <meta name="description" content="Open-source Rust infrastructure projects by Yasir Saleem: VelocityDB (thread-per-core Redis-compatible in-memory database on Linux io_uring) and Velocity-MQ (Kafka-framed WAL broker with Raft and S3 tiering).">
+  <link rel="canonical" href="https://developer-yasir.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VelocityDB &amp; Velocity-MQ — Rust io_uring Systems Software">
+  <meta property="og:description" content="Run in seconds via pre-built Linux x86_64 binaries or public GHCR Docker images. Verified head-to-head benchmarks against Redis 7.0.15.">
+  <meta property="og:url" content="https://developer-yasir.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Yasir Saleem",
+        "alternateName": "developer-yasir",
+        "url": "https://developer-yasir.github.io/",
+        "email": "mailto:engyasirkhan383@gmail.com",
+        "sameAs": [
+          "https://github.com/developer-yasir",
+          "https://github.com/developer-yasir/velocitydb",
+          "https://github.com/developer-yasir/Velocity-MQ"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Open Source Rust Systems Projects",
+        "itemListElement": [
+          {
+            "@type": "SoftwareApplication",
+            "position": 1,
+            "name": "VelocityDB",
+            "applicationCategory": "Database",
+            "operatingSystem": "Linux",
+            "programmingLanguage": "Rust",
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "url": "https://developer-yasir.github.io/velocitydb/",
+            "codeRepository": "https://github.com/developer-yasir/velocitydb",
+            "description": "Thread-per-core Redis-compatible in-memory database in Rust using Linux io_uring (Glommio) and embedded Next.js Studio."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 2,
+            "name": "Velocity-MQ",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux",
+            "programmingLanguage": "Rust",
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "url": "https://developer-yasir.github.io/velocity-mq/",
+            "codeRepository": "https://github.com/developer-yasir/Velocity-MQ",
+            "description": "Rust message broker prototype with Kafka wire framing, page-aligned io_uring O_DIRECT WAL, Raft consensus, and Prometheus metrics."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>developer-yasir</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/" aria-current="page">Overview</a>
+        <a href="/velocitydb/">VelocityDB</a>
+        <a href="/velocity-mq/">Velocity-MQ</a>
+        <a href="https://github.com/developer-yasir" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Rust · Linux io_uring · Reproducible Benchmarks</p>
+        <h1>Open-source Rust storage and messaging engines, ready to run in seconds.</h1>
+        <p class="lead">Built by Yasir Saleem with shared-nothing <code>io_uring</code> architecture, verified CI test suites, public GHCR container images, and pre-compiled Linux x86_64 binaries.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/velocitydb/">Explore VelocityDB</a>
+          <a class="btn" href="/velocity-mq/">Explore Velocity-MQ</a>
+          <a class="btn" href="https://github.com/developer-yasir" target="_blank" rel="noopener">GitHub Profile</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Flagship Repositories</h2>
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="tag tag-accent">Rust + Glommio</span>
+                <span class="tag">RESP2 / RESP3</span>
+                <span class="tag tag-teal">AGPL-3.0</span>
+              </div>
+              <h3>VelocityDB</h3>
+              <p>Thread-per-core Redis-compatible in-memory key-value database using Linux <code>io_uring</code>, <code>SO_REUSEPORT</code> sharding, <code>mimalloc</code>, AOF persistence, and an embedded Axum + Next.js Studio UI.</p>
+              <div class="stat-strip">
+                <div class="stat-box">
+                  <div class="stat-value">0.831 ms</div>
+                  <div class="stat-label">P50 SET (P=16, vs 1.311 ms Redis 7)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">664k RPS</div>
+                  <div class="stat-label">Pipelined GET (c=150, P=50)</div>
+                </div>
+              </div>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/velocitydb/">Benchmarks &amp; Docs</a>
+              <a class="btn" href="https://github.com/developer-yasir/velocitydb" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="tag tag-accent">Rust + io_uring</span>
+                <span class="tag">Kafka Wire Framing</span>
+                <span class="tag tag-teal">AGPL-3.0</span>
+              </div>
+              <h3>Velocity-MQ</h3>
+              <p>Distributed message broker prototype and zero-copy WAL engine built on 4 KB page-aligned <code>O_DIRECT</code> writes, CRC32 verification, Raft quorum modules, S3 retention reaping, and Prometheus metrics.</p>
+              <div class="stat-strip">
+                <div class="stat-box">
+                  <div class="stat-value">71.1 µs</div>
+                  <div class="stat-label">P50 TCP roundtrip (50k acks=-1)</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">~6.2 MB</div>
+                  <div class="stat-label">RSS memory footprint under 50k load</div>
+                </div>
+              </div>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/velocity-mq/">Benchmarks &amp; Docs</a>
+              <a class="btn" href="https://github.com/developer-yasir/Velocity-MQ" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Zero-Compile Quick Launch</h2>
+        <p>Run either project on any Linux server in seconds using pre-built Docker images from GitHub Container Registry or standalone release tarballs.</p>
+        <h3>VelocityDB (Engine + Next.js Studio UI)</h3>
+        <div class="code-block"><pre>curl -O https://raw.githubusercontent.com/developer-yasir/velocitydb/main/docker-compose.yml
+docker compose up -d</pre></div>
+
+        <h3>Velocity-MQ (Broker + Prometheus Metrics)</h3>
+        <div class="code-block"><pre>curl -O https://raw.githubusercontent.com/developer-yasir/Velocity-MQ/main/docker-compose.yml
+docker compose up -d</pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Built by <strong>Yasir Saleem</strong> (<a href="mailto:engyasirkhan383@gmail.com">engyasirkhan383@gmail.com</a>)</span>
+      <span><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></span>
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://developer-yasir.github.io/sitemap.xml

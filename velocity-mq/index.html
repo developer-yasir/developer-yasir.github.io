@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velocity-MQ — Rust io_uring O_DIRECT WAL Message Broker &amp; Kafka Framing</title>
+  <meta name="description" content="Velocity-MQ is an open-source (AGPL-3.0) Rust message broker prototype built on 4 KB page-aligned io_uring + O_DIRECT WAL segments, Kafka wire framing, Raft consensus modules, S3 retention reaping, and Prometheus metrics.">
+  <link rel="canonical" href="https://developer-yasir.github.io/velocity-mq/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Velocity-MQ — Rust io_uring WAL Message Broker">
+  <meta property="og:description" content="Verified 50k live benchmark (9,817 msg/s sequential acks=-1, 71.1 us P50 latency, ~6.2 MB RSS), pre-built Linux binary, and public GHCR Docker image.">
+  <meta property="og:url" content="https://developer-yasir.github.io/velocity-mq/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Velocity-MQ",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux",
+        "programmingLanguage": "Rust",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "url": "https://developer-yasir.github.io/velocity-mq/",
+        "codeRepository": "https://github.com/developer-yasir/Velocity-MQ",
+        "downloadUrl": "https://github.com/developer-yasir/Velocity-MQ/releases/download/latest/velocity_mq-linux-x86_64.tar.gz",
+        "author": {
+          "@type": "Person",
+          "name": "Yasir Saleem",
+          "email": "mailto:engyasirkhan383@gmail.com"
+        },
+        "description": "Rust message broker prototype with Kafka wire protocol framing, page-aligned io_uring + O_DIRECT WAL, Raft consensus, S3 tiered archival, and Prometheus metrics."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Velocity-MQ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Velocity-MQ is an open-source (AGPL-3.0) Rust message broker prototype and write-ahead log (WAL) storage engine featuring page-aligned io_uring + O_DIRECT disk persistence, CRC32 integrity, Kafka wire framing, Raft consensus modules, and Prometheus telemetry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Velocity-MQ's verified live benchmark numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Running 50,000 sequential acks=-1 TCP roundtrips from a single Python client against the release binary on a 4-vCPU Linux VM recorded 9,817 msg/s (1.49 MB/s), 85.3 us mean latency, 71.1 us P50, 227.0 us P99, and ~6.2 MB RSS memory."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>developer-yasir</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Overview</a>
+        <a href="/velocitydb/">VelocityDB</a>
+        <a href="/velocity-mq/" aria-current="page">Velocity-MQ</a>
+        <a href="https://github.com/developer-yasir/Velocity-MQ" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">AGPL-3.0 · Rust · io_uring + O_DIRECT WAL · Kafka Framing</p>
+        <h1>Velocity-MQ</h1>
+        <p class="lead">Rust distributed message broker prototype built around 4 KB page-aligned <code>io_uring</code> + <code>O_DIRECT</code> write-ahead log segments, CRC32 record checksums, Kafka wire framing, Raft consensus, and Prometheus telemetry.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/developer-yasir/Velocity-MQ" target="_blank" rel="noopener">View Source on GitHub</a>
+          <a class="btn" href="https://github.com/developer-yasir/Velocity-MQ/releases/tag/latest" target="_blank" rel="noopener">Download Binary (6.72 MB)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Run in Seconds (Pre-built Docker &amp; Linux Binary)</h2>
+        <h3>1. Docker Compose (Broker :9092 + Prometheus :9093)</h3>
+        <div class="code-block"><pre>curl -O https://raw.githubusercontent.com/developer-yasir/Velocity-MQ/main/docker-compose.yml
+docker compose up -d</pre></div>
+
+        <h3>2. Pre-built Linux x86_64 Binary (Includes <code>cto_benchmark.py</code>)</h3>
+        <div class="code-block"><pre>curl -fsSL https://github.com/developer-yasir/Velocity-MQ/releases/download/latest/velocity_mq-linux-x86_64.tar.gz | tar -xz
+CLUSTER_MODE=false REPLICATION_FACTOR=1 DATA_DIR=/tmp/vmq_data ./velocity_mq</pre></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Verified Live Benchmark (50,000 Sequential Roundtrips)</h2>
+        <p>Measured live against <code>./target/release/velocity_mq</code> on a 4-vCPU Linux 6.18.65 VM (<code>CLUSTER_MODE=false</code>, <code>REPLICATION_FACTOR=1</code>) over <code>127.0.0.1:19092</code> using <code>cto_benchmark.py 50000</code> (single Python client, <code>acks=-1</code>).</p>
+
+        <div class="stat-strip">
+          <div class="stat-box"><div class="stat-value">9,817 msg/s</div><div class="stat-label">Sequential roundtrip throughput</div></div>
+          <div class="stat-box"><div class="stat-value">71.1 µs</div><div class="stat-label">Median latency (P50)</div></div>
+          <div class="stat-box"><div class="stat-value">227.0 µs</div><div class="stat-label">P99 latency (Max 3,550.9 µs)</div></div>
+          <div class="stat-box"><div class="stat-value">~6.2 MB</div><div class="stat-label">RSS process memory (6,324 KB)</div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Source</th><th>Role &amp; Current Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>WAL Engine</strong></td><td><code>src/wal.rs</code></td><td>4 KB page-aligned buffer pool, CRC32 checksums, <code>io_uring</code> + <code>O_DIRECT</code> flush with fallback.</td></tr>
+              <tr><td><strong>Segmented Log</strong></td><td><code>src/segment.rs</code></td><td>Rolling log segments with sparse binary offset index for <code>O(log N)</code> seeks.</td></tr>
+              <tr><td><strong>Broker Binary</strong></td><td><code>src/main.rs</code></td><td>Standalone TCP server handling Kafka <code>ProduceRequest</code> frames + <code>:9093/metrics</code>.</td></tr>
+              <tr><td><strong>Kafka Codec</strong></td><td><code>src/protocol.rs</code></td><td>Framing for Produce, Fetch, Metadata, OffsetCommit/Fetch, JoinGroup, SyncGroup, Heartbeat.</td></tr>
+              <tr><td><strong>Raft &amp; S3 Tiering</strong></td><td><code>src/raft.rs</code>, <code>src/reaper.rs</code>, <code>src/s3_archiver.rs</code></td><td>3-node Raft consensus, consumer coordinator, and S3 cold-tier reaper (tested in unit/integration suites; full <code>main.rs</code> wiring ongoing).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What can I run out of the box today?</summary>
+            <p>Running <code>velocity_mq</code> launches a standalone Kafka-framed TCP produce server (<code>:19092</code> / <code>:9092</code> in Docker) backed by <code>SegmentedLog</code> and a Prometheus <code>/metrics</code> endpoint on <code>:9093</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens on systems with low RLIMIT_MEMLOCK?</summary>
+            <p><code>NetworkRing</code> automatically falls back from registered <code>io_uring</code> fixed buffers to standard <code>opcode::Read</code>/<code>Write</code> when <code>RLIMIT_MEMLOCK</code> returns <code>ENOMEM</code> or <code>EPERM</code>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Velocity-MQ · Author: Yasir Saleem (<a href="mailto:engyasirkhan383@gmail.com">engyasirkhan383@gmail.com</a>)</span>
+      <span><a href="/">All Projects</a> · <a href="/velocitydb/">VelocityDB</a></span>
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

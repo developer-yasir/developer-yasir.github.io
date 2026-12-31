@@ -1,0 +1,28 @@
+# Yasir Saleem — Rust Systems Software
+
+Open-source systems projects built in Rust with Linux `io_uring`, pre-built Linux x86_64 binaries, and public GHCR container images.
+
+## Projects
+
+- [VelocityDB](https://developer-yasir.github.io/velocitydb/): Thread-per-core Redis-compatible (RESP2/RESP3) in-memory key-value database in Rust using Linux `io_uring` (`glommio`) and `mimalloc`, with an embedded Axum telemetry server and Next.js Studio UI.
+  - Repository: https://github.com/developer-yasir/velocitydb
+  - License: AGPL-3.0
+  - Docker: `ghcr.io/developer-yasir/velocitydb:latest` and `ghcr.io/developer-yasir/velocitydb-studio:latest`
+  - Pre-built Linux x86_64 release: https://github.com/developer-yasir/velocitydb/releases/download/latest/velocitydb-linux-x86_64.tar.gz
+  - Verified benchmark (4-vCPU Linux 6.18.65 vs Redis 7.0.15):
+    - `SET c=50 P=16`: VelocityDB 294,985 RPS (P50 0.831 ms) vs Redis 433,276 RPS (P50 1.311 ms)
+    - `GET c=50 P=16`: VelocityDB 279,486 RPS (P50 0.991 ms, P99 8.927 ms) vs Redis 393,701 RPS (P50 1.247 ms, P99 9.127 ms)
+    - `GET c=150 P=50`: VelocityDB 664,011 RPS (Avg 7.735 ms, P50 5.935 ms) vs Redis 768,049 RPS (Avg 8.308 ms, P50 8.023 ms)
+
+- [Velocity-MQ](https://developer-yasir.github.io/velocity-mq/): Rust distributed message broker prototype and zero-copy WAL storage engine using page-aligned `io_uring` + `O_DIRECT`, CRC32 record integrity, Kafka binary framing, Raft consensus, and Prometheus telemetry.
+  - Repository: https://github.com/developer-yasir/Velocity-MQ
+  - License: AGPL-3.0
+  - Docker: `ghcr.io/developer-yasir/velocity-mq:latest`
+  - Pre-built Linux x86_64 release: https://github.com/developer-yasir/Velocity-MQ/releases/download/latest/velocity_mq-linux-x86_64.tar.gz
+  - Verified benchmark (50,000 sequential `acks=-1` TCP roundtrips on 4-vCPU Linux VM): 9,817 msg/s (1.49 MB/s), Mean 85.3 us, P50 71.1 us, P99 227.0 us, RSS 6,324 KB (~6.2 MB).
+
+## Contact
+
+- Author: Yasir Saleem
+- Email: engyasirkhan383@gmail.com
+- GitHub: https://github.com/developer-yasir
